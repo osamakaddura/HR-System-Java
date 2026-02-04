@@ -1,0 +1,17 @@
+public class Employee extends User {
+    private String empId;
+    private String name;
+    private String role;
+
+    public Employee(String empId, String name, String username, String password, String role) {
+        super(username, password);
+        this.empId = empId;
+        this.name = name;
+        this.role = role;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + empId + " | Name: " + name + " | Role: " + role;
+    }
+}

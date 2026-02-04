@@ -1,0 +1,29 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        HRSystem hrSystem = new HRSystem();
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.println("=== Human Resources System (Osama Qaddora) ===");
+        
+        // 1. تنفيذ عملية التسجيل (Register)
+        System.out.println("\n--- Step 1: Register New Employee ---");
+        hrSystem.registerEmployee("E101", "Osama", "osama_user", "123456", "Manager");
+
+        // 2. تنفيذ عملية تسجيل الدخول (Login)
+        System.out.println("\n--- Step 2: Test Login ---");
+        System.out.print("Enter Username: ");
+        String user = scanner.nextLine();
+        System.out.print("Enter Password: ");
+        String pass = scanner.nextLine();
+
+        if (hrSystem.login(user, pass)) {
+            System.out.println("Login Successful! Access Granted.");
+        } else {
+            System.out.println("Login Failed! Invalid credentials.");
+        }
+        
+        scanner.close();
+    }
+}

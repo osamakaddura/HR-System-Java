@@ -1,0 +1,23 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class HRSystem {
+    private List<Employee> employees = new ArrayList<>();
+
+    // Use Case: Register Employee
+    public void registerEmployee(String id, String name, String user, String pass, String role) {
+        Employee newEmp = new Employee(id, name, user, pass, role);
+        employees.add(newEmp);
+        System.out.println("Success: Employee '" + name + "' has been registered.");
+    }
+
+    // Use Case: Login
+    public boolean login(String username, String password) {
+        for (Employee emp : employees) {
+            if (emp.getUsername().equals(username) && emp.getPassword().equals(password)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
